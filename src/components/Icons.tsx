@@ -2,21 +2,31 @@
  * SVG Icons Reutilizáveis
  * Componentes de ícones para evitar repetição de código
  */
-import type { FC } from 'react';
 
-interface IconProps {
-  className?: string;
-  size?: 'sm' | 'md' | 'lg';
+import type { FC, SVGProps } from 'react'
+
+type IconSize = 'sm' | 'md' | 'lg'
+
+interface IconProps extends SVGProps<SVGSVGElement> {
+  size?: IconSize
 }
 
-const sizeMap = {
+const sizeMap: Record<IconSize, string> = {
   sm: 'w-4 h-4',
   md: 'w-6 h-6',
   lg: 'w-8 h-8',
-} as const;
+}
 
-export const ChevronDownIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
+// -------------------------
+// Chevron Down
+// -------------------------
+export const ChevronDownIcon: FC<IconProps> = ({
+  className = '',
+  size = 'md',
+  ...props
+}) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} transition-transform duration-300 ${className}`}
     fill="none"
     stroke="currentColor"
@@ -29,10 +39,18 @@ export const ChevronDownIcon: FC<IconProps> = ({ className = '', size = 'md' }) 
       d="M19 14l-7 7m0 0l-7-7m7 7V3"
     />
   </svg>
-);
+)
 
-export const SearchIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
+// -------------------------
+// Search
+// -------------------------
+export const SearchIcon: FC<IconProps> = ({
+  className = '',
+  size = 'md',
+  ...props
+}) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} ${className}`}
     fill="none"
     stroke="currentColor"
@@ -45,10 +63,18 @@ export const SearchIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
       d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
     />
   </svg>
-);
+)
 
-export const CartIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
+// -------------------------
+// Cart
+// -------------------------
+export const CartIcon: FC<IconProps> = ({
+  className = '',
+  size = 'md',
+  ...props
+}) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} ${className}`}
     fill="none"
     stroke="currentColor"
@@ -61,14 +87,23 @@ export const CartIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
       d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
     />
   </svg>
-);
+)
 
-export const MenuIcon: FC<IconProps & { isOpen?: boolean }> = ({ 
-  className = '', 
+// -------------------------
+// Menu (Hamburger / Close)
+// -------------------------
+interface MenuIconProps extends IconProps {
+  isOpen?: boolean
+}
+
+export const MenuIcon: FC<MenuIconProps> = ({
+  className = '',
   size = 'md',
   isOpen = false,
+  ...props
 }) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} ${className}`}
     fill="none"
     stroke="currentColor"
@@ -85,10 +120,18 @@ export const MenuIcon: FC<IconProps & { isOpen?: boolean }> = ({
       }
     />
   </svg>
-);
+)
 
-export const ArrowUpIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
+// -------------------------
+// Arrow Up
+// -------------------------
+export const ArrowUpIcon: FC<IconProps> = ({
+  className = '',
+  size = 'md',
+  ...props
+}) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} ${className}`}
     fill="none"
     stroke="currentColor"
@@ -101,15 +144,55 @@ export const ArrowUpIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
       d="M12 19V5m-7 7l7-7 7 7"
     />
   </svg>
-);
+)
 
-export const WhatsAppIcon: FC<IconProps> = ({ className = '', size = 'md' }) => (
+// -------------------------
+// WhatsApp (Padrão oficial, otimizado p/ 24x24)
+// -------------------------
+// -------------------------
+// WhatsApp (idêntico ao SVG original - 40x40 adaptado para sistema)
+// -------------------------
+export const WhatsAppIcon: FC<IconProps> = ({
+  className = '',
+  size = 'md',
+  ...props
+}) => (
   <svg
+    {...props}
     className={`${sizeMap[size]} ${className}`}
-    viewBox="0 0 24 24"
-    fill="currentColor"
+    viewBox="0 0 40 40"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371 0-.57 0-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.975 1.25l-.358.214-3.71-.973.992 3.605-.235.374a9.86 9.86 0 .378 4.814c.726 4.013 4.404 6.981 8.429 6.981.855 0 1.708-.1 2.528-.307l.364.082 3.51.966-.996-3.636.235-.374a9.864 9.864 0 .378-4.814c-.726-4.013-4.404-6.981-8.429-6.981m8.477-1.423c2.511 0 4.556 2.044 4.556 4.556s-2.045 4.557-4.556 4.557c-2.51 0-4.556-2.045-4.556-4.557s2.045-4.556 4.556-4.556M12 0C5.383 0 0 5.383 0 12s5.383 12 12 12 12-5.383 12-12S18.617 0 12 0" />
+    <path
+      fill="#f2faff"
+      d="M4.221,29.298l-0.104-0.181c-1.608-2.786-2.459-5.969-2.458-9.205
+      C1.663,9.76,9.926,1.5,20.078,1.5c4.926,0.002,9.553,1.919,13.03,5.399
+      c3.477,3.48,5.392,8.107,5.392,13.028c-0.005,10.153-8.268,18.414-18.42,18.414
+      c-3.082-0.002-6.126-0.776-8.811-2.24l-0.174-0.096l-9.385,2.46L4.221,29.298z"
+    />
+
+    <path
+      fill="#79ba7e"
+      d="M19.995,35c-2.504-0.001-4.982-0.632-7.166-1.823l-1.433-0.782
+      l-1.579,0.414l-3.241,0.85l0.83-3.03l0.453-1.656L7,27.485
+      c-1.309-2.267-2.001-4.858-2-7.492C5.004,11.726,11.732,5.001,19.998,5
+      c4.011,0.001,7.779,1.563,10.61,4.397C33.441,12.231,35,15.999,35,20.005
+      C34.996,28.273,28.268,35,19.995,35z"
+    />
+    <path
+      fill="#fff"
+      d="M28.28,23.688c-0.45-0.224-2.66-1.313-3.071-1.462
+      c-0.413-0.151-0.712-0.224-1.012,0.224c-0.3,0.45-1.161,1.462-1.423,1.761
+      c-0.262,0.3-0.524,0.337-0.974,0.113c-0.45-0.224-1.899-0.7-3.615-2.231
+      c-1.337-1.191-2.239-2.663-2.501-3.113c-0.262-0.45-0.029-0.693,0.197-0.917
+      c0.202-0.202,0.45-0.525,0.674-0.787c0.224-0.262,0.3-0.45,0.45-0.75
+      c0.151-0.3,0.075-0.563-0.038-0.787c-0.113-0.224-1.012-2.437-1.387-3.336
+      c-0.364-0.876-0.736-0.757-1.012-0.771c-0.262-0.014-0.562-0.015-0.861-0.015
+      c-0.3,0-0.787,0.113-1.198,0.563c-0.411,0.45-1.573,1.537-1.573,3.749
+      s1.611,4.35,1.835,4.649c0.224,0.3,3.169,4.839,7.68,6.786
+      c1.072,0.462,1.911,0.739,2.562,0.947c1.076,0.342,2.057,0.294,2.832,0.178
+      c0.864-0.129,2.66-1.087,3.034-2.136c0.375-1.049,0.375-1.95,0.262-2.136
+      C29.03,24.025,28.731,23.912,28.28,23.688z"
+    />
   </svg>
-);
+)

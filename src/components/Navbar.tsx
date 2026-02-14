@@ -31,7 +31,7 @@ interface NavbarProps {
  * Navbar Principal
  * Gerencia a navegação, menus e ícones de ação
  */
-const Navbar: FC<NavbarProps> = memo(({ 
+const Navbar: FC<NavbarProps> = memo(({
   links,
   onCategoryClick,
   onLogoClick,
@@ -75,11 +75,16 @@ const Navbar: FC<NavbarProps> = memo(({
       <nav className="bg-white shadow-md sticky top-0 z-40">
         <div className="w-full flex items-center gap-6 py-4 px-8">
           {/* Logo */}
-          <button 
+          <button
             onClick={onLogoClick}
             className="flex items-center hover:opacity-80 transition-opacity flex-shrink-0 bg-none border-none cursor-pointer"
           >
-            <img src={logoImage} alt="Paula Karina Decor" className="h-12 w-auto" />
+            <img
+              src={logoImage}
+              alt="Paula Karina Decor"
+              className="h-12 w-auto brightness-0"
+              style={{ filter: 'brightness(0) saturate(100%) sepia(100%) hue-rotate(12deg)' }}
+            />
           </button>
 
           {/* Desktop Menu */}

@@ -166,7 +166,7 @@ const Footer: FC<FooterProps> = memo(({
   return (
     <footer className="mt-auto">
       {/* Newsletter Section */}
-      <div className="bg-primary text-white py-12">
+      <div className="bg-[#806745] text-white py-6">
         <div className="container-optimized">
           <h2 className="text-2xl font-bold mb-8">Fique por dentro das novidades</h2>
           <div className="flex flex-col md:flex-row gap-6 items-end">
@@ -203,22 +203,9 @@ const Footer: FC<FooterProps> = memo(({
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {footerCategories.map((category) => (
               <div key={category.title}>
-                <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
-                  <span>ⓘ</span>
+                <h4 className="font-semibold mb-10 flex items-center gap-2 text-sm">
                   {category.title}
                 </h4>
-                <ul className="space-y-1">
-                  {category.links.map((link) => (
-                    <li key={link}>
-                      <a
-                        href="#"
-                        className="text-white hover:text-accent transition-colors duration-200 text-xs"
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
@@ -226,7 +213,7 @@ const Footer: FC<FooterProps> = memo(({
       </div>
 
       {/* Product Categories Section */}
-      <div className="bg-primary text-white py-12">
+      <div className="bg-[#806745] text-white py-12">
         <div className="container-optimized">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {productCategories.map((category) => (
@@ -251,8 +238,8 @@ const Footer: FC<FooterProps> = memo(({
       </div>
 
       {/* Copyright Section */}
-      <div className="bg-primary border-t border-amber-700 text-white py-6">
-        <div className="container-optimized text-center">
+      <div className="bg-[#fff] border-t border-amber-400 text-white py-6">
+        <div className="container-optimized text-left">
           <p className="text-gray-400 text-sm">
             &copy; {currentYear} {companyName}. Todos os direitos reservados.
           </p>
